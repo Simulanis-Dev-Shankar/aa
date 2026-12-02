@@ -1,0 +1,28 @@
+name: aa
+hosts:
+  - name: kali-linux-redteam-workstation
+    base_box:
+      image: Kali-Linux-RedTeam-Workstation
+      mgmt_user: ubuntu
+    flavor: wazuh.indexer
+routers:
+  - name: wazuh-indexer-ci
+    base_box:
+      image: wazuh-indexer-ci
+      mgmt_user: ubuntu
+    flavor: standard.small
+networks:
+  - name: net-1
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: kali-linux-redteam-workstation
+    network: net-1
+    ip: 10.10.1.10
+router_mappings:
+  - router: wazuh-indexer-ci
+    network: net-1
+    ip: 10.10.1.1
+groups:
+  []
